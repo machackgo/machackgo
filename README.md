@@ -1,15 +1,51 @@
 # Mohammed Mubashir Uddin Faraz
 
 M.S. Artificial Intelligence student at [Worcester Polytechnic Institute](https://www.wpi.edu/) (expected Aug 2027).
-I work on AI engineering: LLM evaluation and distillation, retrieval-augmented generation, agentic workflows,
-and the infrastructure that makes ML experiments reproducible.
+I build and study large language models: **reasoning, knowledge distillation and evaluation**, and the infrastructure
+that makes ML experiments reproducible.
+
+**Research interests:** LLM reasoning and termination · knowledge distillation · deep learning · reinforcement learning ·
+NLP and retrieval · MLOps and reproducible ML infrastructure
 
 [LinkedIn](https://www.linkedin.com/in/mohammed-mubashir-uddin-faraz-a74675259/) ·
-[Hugging Face](https://huggingface.co/MOHDMUBASHIR)
+[Hugging Face](https://huggingface.co/MOHDMUBASHIR) ·
+[ULTRON / VERL-X research code](https://github.com/machackgo/ULTRON-VERLX)
 
 ---
 
-## Current work
+## Flagship research
+
+### [ULTRON / VERL-X](https://github.com/machackgo/ULTRON-VERLX) — teaching reasoning models when to stop thinking
+
+WPI CS541 (Deep Learning) group project, which I led: training, distillation and the released 27B models. Reasoning LLMs
+often fail on code because they do not *stop*: they exhaust their reasoning budget or close too early. ULTRON asks
+whether a large teacher's own stop signal (its probability of `</think>`) can be distilled into a 27B student.
+
+- **27B distillation on 24 GB GPUs** — a 173 GB FP8 mixture-of-experts teacher scored on one A30 by a layer-streamed
+  forward pass; a Qwen3.8-27B QLoRA student trained across two A30s with host-staged placement.
+- **Methods** — verified self-training (S), logit-level teacher distillation with a bucketed KL that keeps an exact
+  `</think>` bucket (D1), a termination-aware variant that trains on traces cut at teacher-ranked, sandbox-verified stop
+  points (D2: designed and implemented, withdrawn before training), and an exploratory stop-token-weighted pilot
+  (D2-pilot, trained).
+- **Research engineering** — bit-identical deterministic resume, diagnosis of silent GPU-to-GPU weight corruption,
+  sandboxed code verification, held-out isolation, leakage screening and pre-registered decision rules enforced in code.
+- **Findings so far** — the teacher's stop signal turned out to be nearly binary, so the registered D2 arm was withdrawn
+  before training. A 10-task exploratory comparison found every trained arm passing 7 of 10 tasks but stopping on its
+  own in only 2–3, so the reasoning budget, not the training method, decided how most attempts ended (the base model
+  was not part of that comparison, so no training effect is shown). The registered
+  confirmatory evaluation was **not completed**, and no confirmatory result is claimed.
+
+**Released:** code and 640 CPU tests ([GitHub](https://github.com/machackgo/ULTRON-VERLX)); 27B LoRA adapters on Hugging Face —
+[S](https://huggingface.co/MOHDMUBASHIR/ULTRON-27B-S) · [D1](https://huggingface.co/MOHDMUBASHIR/ULTRON-27B-D1) ·
+[D2-pilot](https://huggingface.co/MOHDMUBASHIR/ULTRON-27B-D2) · [pilot runs](https://huggingface.co/MOHDMUBASHIR/ULTRON-Pilot-Models) ·
+[intermediate adapters](https://huggingface.co/MOHDMUBASHIR/ULTRON-27B-Intermediate-Adapters); the intermediate and exploratory
+reports ([reports](https://github.com/machackgo/ULTRON-VERLX/tree/main/reports)).
+
+`PyTorch` `Transformers` `PEFT/QLoRA` `bitsandbytes` `Knowledge distillation` `Slurm/HPC` `Apptainer`
+
+---
+
+## Engineering projects
 
 ### [VeriBridge AI](https://github.com/machackgo/veribridge-ai) — AI-assisted verification and evidence platform for hiring
 
@@ -39,25 +75,6 @@ temporarily unavailable; the landing page and its product demonstration (sample 
 runs locally from the repository. Source is MIT-licensed.
 
 `Python` `FastAPI` `Next.js` `TypeScript` `Supabase` `PostgreSQL` `Playwright` `Chrome Extension`
-
-### [ULTRON](https://github.com/machackgo/ULTRON) — reasoning termination and teacher–student distillation
-
-Research infrastructure for studying whether a smaller Qwen student can learn *when to stop reasoning* from a
-larger teacher, so that it closes code tasks instead of over-thinking or truncating.
-
-- **Evaluation harness** — versioned graders (code execution, answer checks, tool selection, reliability),
-  deterministic rendering/parsing, frozen evaluation configurations and per-item provenance.
-- **Distillation stack** — streamed FP8 teacher scoring, student training arms (supervised baseline vs. two
-  distillation variants), termination-aware loss terms, deterministic training with bit-identical resume checks.
-- **Experiment controls** — held-out isolation, train/eval leakage screening, pre-registered decision rules and
-  independent review before any result is reported.
-- **Infrastructure** — Slurm jobs on WPI's Turing cluster (NVIDIA A30), Hugging Face Transformers/PEFT, PyTorch.
-
-Status: evaluation and training infrastructure are built and engineering-validated; the distillation experiments are
-in progress and **no distillation outcome is claimed yet**. The Stage 1 evaluation infrastructure is public; the
-distillation code was developed in a WPI CS541 group project and will be published after course approval.
-
-`Python` `PyTorch` `Transformers` `PEFT/QLoRA` `Slurm` `Qwen`
 
 ### [Resume AI](https://github.com/machackgo/Resume-AI) — evidence-grounded RAG for job applications
 
