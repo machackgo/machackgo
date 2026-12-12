@@ -1,97 +1,116 @@
 # Mohammed Mubashir Uddin Faraz
 
-M.S. Artificial Intelligence student at [Worcester Polytechnic Institute](https://www.wpi.edu/) (expected Aug 2027).
-I build and study large language models: **reasoning, knowledge distillation and evaluation**, and the infrastructure
-that makes ML experiments reproducible.
+**AI / ML Engineer · LLM fine-tuning and knowledge distillation · Agentic AI and RAG · MLOps and cloud**
 
-**Research interests:** LLM reasoning and termination · knowledge distillation · deep learning · reinforcement learning ·
-NLP and retrieval · MLOps and reproducible ML infrastructure
+M.S. in Artificial Intelligence at [Worcester Polytechnic Institute](https://www.wpi.edu/) (expected Aug 2027).
+I train, distil and evaluate large language models, build agentic and retrieval systems that stay grounded in
+evidence, and ship them as tested, deployed software.
 
 [LinkedIn](https://www.linkedin.com/in/mohammed-mubashir-uddin-faraz-a74675259/) ·
 [Hugging Face](https://huggingface.co/MOHDMUBASHIR) ·
-[ULTRON / VERL-X research code](https://github.com/machackgo/ULTRON-VERLX)
+[VeriBridge AI (live)](https://veribridgeai.com)
+
+| Area | What I have built |
+|---|---|
+| **AI and ML engineering** | End-to-end model work in PyTorch and Hugging Face, from data to training, evaluation and release |
+| **LLM fine-tuning** | LoRA, QLoRA (4-bit NF4), PEFT and supervised fine-tuning (SFT): Gemma-3-1B, Qwen2.5-1.5B, Qwen3.5-2B and a 27B student |
+| **Knowledge distillation** | Logit-level teacher distillation with a bucketed KL loss, verified self-training and termination-aware variants at 27B |
+| **Agentic AI and RAG** | Tool-calling agents with deterministic guards and human approval gates; BM25, embedding and hybrid retrieval |
+| **AI research** | Pre-registered study design, exploratory vs confirmatory evidence, negative results reported as such |
+| **HPC and GPU engineering** | Slurm and Apptainer on a university A30 cluster; a 173 GB FP8 teacher scored on one 24 GB GPU; deterministic two-GPU QLoRA |
+| **MLOps and DevOps** | Docker, GitHub Actions CI, image registries, reproducible runs, monitoring with Prometheus and Grafana |
+| **Microsoft Azure and cloud** | Production API on Azure Container Apps (custom domain, managed TLS, scale to zero); Google Cloud Run and AWS projects |
+| **Full-stack engineering** | FastAPI, Next.js / React / TypeScript, Supabase PostgreSQL with row-level security, a Chrome extension |
+| **Data engineering** | SQL migrations and data pipelines, provenance tracking, public crash-data pipelines for risk modelling |
 
 ---
 
-## Flagship research
+## Featured work
 
-### [ULTRON / VERL-X](https://github.com/machackgo/ULTRON-VERLX) — teaching reasoning models when to stop thinking
+### 1. [VeriBridge AI](https://github.com/machackgo/veribridge-ai) — evidence platform for hiring, live in production
 
-WPI CS541 (Deep Learning) group project, which I led: training, distillation and the released 27B models. Reasoning LLMs
-often fail on code because they do not *stop*: they exhaust their reasoning budget or close too early. ULTRON asks
-whether a large teacher's own stop signal (its probability of `</think>`) can be distilled into a 27B student.
+A full-stack product that turns a student's project work into evidence a recruiter can inspect: GitHub repository
+analysis, website proofs recorded by a Chrome extension and re-checked with Playwright, document proofs, a recorded
+"Project Defense" Q&A, a Verified Build Report per project and a public Work Passport.
 
-- **27B distillation on 24 GB GPUs** — a 173 GB FP8 mixture-of-experts teacher scored on one A30 by a layer-streamed
-  forward pass; a Qwen3.8-27B QLoRA student trained across two A30s with host-staged placement.
-- **Methods** — verified self-training (S), logit-level teacher distillation with a bucketed KL that keeps an exact
-  `</think>` bucket (D1), a termination-aware variant that trains on traces cut at teacher-ranked, sandbox-verified stop
-  points (D2: designed and implemented, withdrawn before training), and an exploratory stop-token-weighted pilot
-  (D2-pilot, trained).
-- **Research engineering** — bit-identical deterministic resume, diagnosis of silent GPU-to-GPU weight corruption,
-  sandboxed code verification, held-out isolation, leakage screening and pre-registered decision rules enforced in code.
-- **Findings so far** — the teacher's stop signal turned out to be nearly binary, so the registered D2 arm was withdrawn
-  before training. A 10-task exploratory comparison found every trained arm passing 7 of 10 tasks but stopping on its
-  own in only 2–3, so the reasoning budget, not the training method, decided how most attempts ended (the base model
-  was not part of that comparison, so no training effect is shown). The registered
-  confirmatory evaluation was **not completed**, and no confirmatory result is claimed.
+- **Production (Dec 2026):** the API runs on **Microsoft Azure Container Apps**. A Docker image is built and tested by
+  GitHub Actions, served at `api.veribridgeai.com` with a managed TLS certificate, and scales to zero. The website is on
+  Vercel and the data on Supabase.
+- **Verified on the live domain:** 38/38 production API checks (13 public smoke checks and 25 signed-in workflows), and
+  76/76 page loads on desktop and mobile. The evidence and the deployment and rollback runbook are in the repository.
+- **Engineering:** FastAPI, Next.js 16 / React 19 / TypeScript, Supabase Auth and PostgreSQL (78 migrations, RLS on every
+  migrated table), Chrome Manifest V3 extension ([Chrome Web Store](https://chromewebstore.google.com/detail/veribridge-website-proof/gdogdgnaioldjldljniffcmkcdpdjlme)),
+  over 5,180 API tests and about 1,950 web unit tests.
 
-**Released:** code and 640 CPU tests ([GitHub](https://github.com/machackgo/ULTRON-VERLX)); 27B LoRA adapters on Hugging Face —
-[S](https://huggingface.co/MOHDMUBASHIR/ULTRON-27B-S) · [D1](https://huggingface.co/MOHDMUBASHIR/ULTRON-27B-D1) ·
+`Python` `FastAPI` `Next.js` `TypeScript` `Supabase` `PostgreSQL` `Docker` `Azure Container Apps` `GitHub Actions` `Playwright`
+
+### 2. [CS541-ULTRON-Team-Research](https://github.com/machackgo/CS541-ULTRON-Team-Research) — when should a reasoning model stop?
+
+WPI CS541 Deep Learning team research (Fall 2026), which I led as team lead and 27B track owner. Self-training, teacher
+distillation and termination training for code-reasoning LLMs from 0.6B to 27B parameters, with all four members' code
+and the released models.
+
+- **My 27B track:** a 173 GB FP8 mixture-of-experts teacher scored on one 24 GB A30 by a layer-streamed forward pass; a
+  Qwen3.8-27B QLoRA student trained across two A30s; bit-identical deterministic resume; sandboxed code verification.
+- **Results are exploratory.** The teacher's stop signal turned out to be nearly binary, and the registered confirmatory
+  evaluation was not completed, so no confirmatory result is claimed.
+- **Team:** Mina Fahmy (4B track), Janhavi Gajanan Belnekar (0.6B and 1.7B tracks) and Sandhia Maheshwari (distillation
+  efficiency). Their code is published with their permission and remains theirs.
+
+`PyTorch` `Transformers` `PEFT / QLoRA` `bitsandbytes` `Knowledge distillation` `Slurm` `Apptainer`
+
+### 3. [ULTRON-VERLX](https://github.com/machackgo/ULTRON-VERLX) — the 27B distillation stack and adapters
+
+My original release of the 27B training and evaluation code (640 CPU tests) and the model cards for the 27B LoRA adapters
+on Hugging Face: [S](https://huggingface.co/MOHDMUBASHIR/ULTRON-27B-S) · [D1](https://huggingface.co/MOHDMUBASHIR/ULTRON-27B-D1) ·
 [D2-pilot](https://huggingface.co/MOHDMUBASHIR/ULTRON-27B-D2) · [pilot runs](https://huggingface.co/MOHDMUBASHIR/ULTRON-Pilot-Models) ·
-[intermediate adapters](https://huggingface.co/MOHDMUBASHIR/ULTRON-27B-Intermediate-Adapters); the intermediate and exploratory
-reports ([reports](https://github.com/machackgo/ULTRON-VERLX/tree/main/reports)).
+[intermediate adapters](https://huggingface.co/MOHDMUBASHIR/ULTRON-27B-Intermediate-Adapters).
 
-`PyTorch` `Transformers` `PEFT/QLoRA` `bitsandbytes` `Knowledge distillation` `Slurm/HPC` `Apptainer`
+### 4. [Resume-AI](https://github.com/machackgo/Resume-AI) — evidence-grounded job-application agent
+
+Component-aware RAG over a candidate's own evidence: the LLM proposes, deterministic validators decide, and every
+irreversible step stays with a human. MiniLM embeddings with exact character offsets, requirement decomposition,
+a claim validator, supervised agents and database triggers that refuse a submission without recorded approval.
+Synthetic data only; 387 CPU tests.
+
+`RAG` `sentence-transformers` `Agents` `Human-in-the-loop` `SQLite` `pytest`
+
+### 5. [llm-fine-tuning-lora-qlora](https://github.com/machackgo/llm-fine-tuning-lora-qlora) — LoRA vs QLoRA on Gemma-3-1B
+
+Parameter-efficient fine-tuning for extractive QA with abstention (SQuAD v2), plus BM25 retrieval on SciQ, measured on a
+single T4. LoRA r=8 raised Exact Match from 64 to 74 and abstention on unanswerable questions from 24% to 74% while
+training 0.65% of the parameters; QLoRA cut loaded weights from 1.86 GB to 1.47 GB but peak training memory only from
+9.76 GB to 9.00 GB. Adapter: [gemma-3-1b-it-squad2-lora-r8](https://huggingface.co/MOHDMUBASHIR/gemma-3-1b-it-squad2-lora-r8).
+
+`PEFT` `LoRA` `QLoRA` `bitsandbytes` `BM25` `Hugging Face`
+
+### 6. [agentic-ai-trading-system](https://github.com/machackgo/agentic-ai-trading-system) — tool-using LLM paper-trading agent
+
+Qwen2.5-1.5B-Instruct with a LoRA adapter, multi-turn tool calls for prices, indicators and news, BM25 reflection memory,
+and a deterministic risk layer between every proposal and the (paper-only) broker API. Results are reported honestly:
+the agent lost money in every setting evaluated. Adapter:
+[qwen2.5-1.5b-trading-agent-lora](https://huggingface.co/MOHDMUBASHIR/qwen2.5-1.5b-trading-agent-lora).
+
+`Tool calling` `LoRA` `BM25` `Risk guards` `Alpaca paper API`
+
+### Hackathon: [Code Metal Forge — Team 15 search-and-rescue ground robot](https://github.com/CodeMetalForge-Hackathon/Team-15-SAR-ground-robot)
+
+Team project at the Code Metal Forge Hackathon (Nov 2026). I was the team's integrator and software / ML lead: perception,
+LiDAR and ranging services, a guarded Qwen advisory client with deterministic fallback, a dual-robot rescue simulation
+(1,540 simulated runs), CI workflows and documentation. Team adapter:
+[team15-qwen3.5-2b-rescue-mission-lora](https://huggingface.co/MOHDMUBASHIR/team15-qwen3.5-2b-rescue-mission-lora)
+(evaluated on a synthetic benchmark; the live demo used the base model with RAG).
 
 ---
 
-## Engineering projects
+## ULTRON repositories: which one to open
 
-### [VeriBridge AI](https://github.com/machackgo/veribridge-ai) — AI-assisted verification and evidence platform for hiring
-
-A full-stack platform that turns a student's project work into evidence a recruiter can inspect. Students attach
-proof to a project; the system analyses it and produces a **Verified Build Report** with evidence labels for each
-claimed skill. Students choose what to publish on a public **Work Passport**, and recruiters search and compare
-published passports.
-
-- **Evidence workflows** — GitHub repository analysis through the GitHub API; website proofs recorded with a Chrome
-  extension and re-checked with Playwright browser runs and sentence-transformer similarity; PDF/DOCX document
-  proofs; a recorded "Project Defense" Q&A; candidate attribution kept separate from project evidence; optional LLM
-  claim synthesis with a deterministic fallback.
-- **Architecture** — Python/FastAPI API; Next.js 16 / React 19 / TypeScript web app on Vercel; Supabase Auth and
-  PostgreSQL (78 ordered SQL migrations) with Supabase Storage; a Chrome Manifest V3 recorder extension
-  ([published on the Chrome Web Store](https://chromewebstore.google.com/detail/veribridge-website-proof/gdogdgnaioldjldljniffcmkcdpdjlme))
-  whose recorder contract is shared with the web app's tests.
-- **Security controls** — JWT verification that fails closed on unexpected algorithms, ownership and role checks in
-  application code, Row Level Security on every migrated table as defence in depth, random-token public links that resolve
-  only while the owner's passport is public, response filtering for emails, storage paths and internal IDs,
-  production startup guards (no demo fallback, no wildcard CORS), and baseline security headers.
-- **Testing** — about 5,180 API tests (pytest), about 1,950 web unit tests (Vitest), extension tests and Playwright
-  end-to-end suites; production database policies were audited and hardened before release.
-
-Status: the website at [veribridgeai.com](https://veribridgeai.com) is live in **portfolio-preview mode**. The
-hosted API is currently paused, so sign-in workspaces, shared reports and other backend-dependent features are
-temporarily unavailable; the landing page and its product demonstration (sample data) work, and the full system
-runs locally from the repository. Source is MIT-licensed.
-
-`Python` `FastAPI` `Next.js` `TypeScript` `Supabase` `PostgreSQL` `Playwright` `Chrome Extension`
-
-### [Resume AI](https://github.com/machackgo/Resume-AI) — evidence-grounded RAG for job applications
-
-A retrieval and generation pipeline that tailors application documents only from verifiable evidence about the
-candidate, with a human approving every step that leaves the system.
-
-- **Retrieval** — MiniLM sentence embeddings, structural chunking with exact character offsets, provenance on every
-  chunk, semantic / BM25 / hybrid retrieval with reciprocal rank fusion, and requirement decomposition so each part
-  of a job description retrieves its own evidence.
-- **Grounding** — every generated document goes through a claim validator: banned or disputed claims, numbers that
-  do not appear in the evidence, and ongoing work presented as finished all fail validation.
-- **Workflow** — job-description matching and an SQLite application tracker whose database triggers refuse a
-  submission without the candidate's recorded approval. The system never submits an application by itself.
-
-A synthetic, CPU-only demo and about 300 tests run with `pytest` in a few seconds.
-
-`Python` `sentence-transformers` `RAG` `SQLite` `Qwen` `pytest`
+| Repository | What it is |
+|---|---|
+| [CS541-ULTRON-Team-Research](https://github.com/machackgo/CS541-ULTRON-Team-Research) | **Start here.** The complete team project: all four tracks, models, report artifact map |
+| [ULTRON-VERLX](https://github.com/machackgo/ULTRON-VERLX) | The original 27B code release and model cards (the team repository contains a superset of this code) |
+| [CS541-ULTRON-Final-Project](https://github.com/machackgo/CS541-ULTRON-Final-Project) | Earlier public team release, kept for its history; superseded by the team repository |
+| [Hugging Face collection](https://huggingface.co/collections/MOHDMUBASHIR/ultron-verl-x-termination-aware-distillation) | Released adapters, including Mina Fahmy's 4B models (credited to her) |
 
 ---
 
@@ -101,19 +120,23 @@ A synthetic, CPU-only demo and about 300 tests run with `pytest` in a few second
 |---|---|---|
 | [Boston accident-risk rerouting (Google Cloud)](https://github.com/machackgo/boston-smart-accident-risk-rerouting-google-cloud) | Four-person team project: accident-risk model on MassDOT crash data (2015–2024) served as an API and used to rank alternative routes | FastAPI, Cloud Run, Cloud SQL, scikit-learn |
 | [Boston rerouting — MLOps edition](https://github.com/machackgo/boston-smart-accident-risk-rerouting-mlops) | Containerised serving and deployment variant of the same system | Docker, FastAPI |
-| [CS3 QA monitoring](https://github.com/machackgo/cs3-qa-monitoring) | Prometheus/Grafana monitoring for two QA services ([API-based](https://github.com/machackgo/qa-api), [local model](https://github.com/machackgo/qa-local)) — MLOps coursework | Docker, Prometheus, Grafana, GitHub Actions |
+| [CS3 QA monitoring](https://github.com/machackgo/cs3-qa-monitoring) | Prometheus/Grafana monitoring for two QA services ([API-based](https://github.com/machackgo/qa-api), [local model](https://github.com/machackgo/qa-local)) | Docker, Prometheus, Grafana, GitHub Actions |
 | [Object detection app](https://github.com/machackgo/cs1-object-detection) | Gradio app for DETR ResNet-50 inference, deployed as a [Hugging Face Space](https://huggingface.co/spaces/MOHDMUBASHIR/cs1-object-detection) | Gradio, Hugging Face |
 | [Posture detection](https://github.com/machackgo/Posture_Detection) | Webcam posture classification from MediaPipe pose landmarks | OpenCV, MediaPipe, scikit-learn |
 | [Stroke prediction](https://github.com/machackgo/Stroke-Prediction-Model-) | Decision-tree risk model with evaluation (ROC/PR) and a web front end | scikit-learn, TypeScript |
 | [FightingICE CNN agent](https://github.com/machackgo/Fighting_ICE_Using_CNN) | CNN-based agent for the FightingICE game, trained from visual game state | Python, TensorFlow/Keras |
 | [CPA completion forecaster](https://github.com/machackgo/Hackathon_CPA_Forecaster) | Hackathon build: random-forest classifier behind a Next.js app | scikit-learn, Next.js |
-| [Rescue-mission LoRA adapter](https://huggingface.co/MOHDMUBASHIR/team15-qwen3.5-2b-rescue-mission-lora) | Code Metal Forge Hackathon (Nov 2026), team adapter: Qwen3.5-2B LoRA for advisory mission-step generation | PEFT, Qwen |
 
 ---
 
 ## Skills
 
-- **ML / LLMs:** PyTorch, Hugging Face Transformers, PEFT (LoRA/QLoRA), knowledge distillation, model evaluation, scikit-learn
-- **NLP / retrieval:** RAG, sentence embeddings, semantic search, evidence provenance
-- **Systems:** Python, Java, SQL, TypeScript, Linux, Slurm/HPC, FastAPI, Next.js, PostgreSQL/Supabase, Docker/Compose, GitHub Actions
-- **Cloud / MLOps:** Google Cloud Run, AWS and Azure coursework, Terraform, Ansible, Prometheus, Grafana
+- **LLMs and ML:** PyTorch, Hugging Face Transformers, PEFT (LoRA, QLoRA), SFT, knowledge distillation, post-training,
+  reasoning models, model evaluation and optimization (4-bit quantization, memory-bounded training), scikit-learn
+- **Agents and retrieval:** tool calling, guarded agent loops, human-in-the-loop approval, RAG, BM25, sentence embeddings,
+  hybrid retrieval
+- **Infrastructure:** Slurm, Apptainer, A30 GPUs, Docker, GitHub Actions, GHCR, Azure Container Apps, Google Cloud Run,
+  AWS, Terraform, Ansible, Prometheus, Grafana
+- **Software and data:** Python, TypeScript, Java, SQL, FastAPI, Next.js, React, PostgreSQL / Supabase, SQLite, Playwright
+
+<sub>AI coding assistants were used in several of these projects under my direction and review; the repositories say where.</sub>
