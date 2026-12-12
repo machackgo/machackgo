@@ -40,7 +40,7 @@ analysis, website proofs recorded by a Chrome extension and re-checked with Play
   76/76 page loads on desktop and mobile. The evidence and the deployment and rollback runbook are in the repository.
 - **Engineering:** FastAPI, Next.js 16 / React 19 / TypeScript, Supabase Auth and PostgreSQL (78 migrations, RLS on every
   migrated table), Chrome Manifest V3 extension ([Chrome Web Store](https://chromewebstore.google.com/detail/veribridge-website-proof/gdogdgnaioldjldljniffcmkcdpdjlme)),
-  over 5,180 API tests and about 1,950 web unit tests.
+  5,182 passing API tests (14 skipped) and about 1,950 web unit tests.
 
 `Python` `FastAPI` `Next.js` `TypeScript` `Supabase` `PostgreSQL` `Docker` `Azure Container Apps` `GitHub Actions` `Playwright`
 
@@ -136,7 +136,7 @@ LiDAR and ranging services, a guarded Qwen advisory client with deterministic fa
 - **Agents and retrieval:** tool calling, guarded agent loops, human-in-the-loop approval, RAG, BM25, sentence embeddings,
   hybrid retrieval
 - **Infrastructure:** Slurm, Apptainer, A30 GPUs, Docker, GitHub Actions, GHCR, Azure Container Apps, Google Cloud Run,
-  AWS, Terraform, Ansible, Prometheus, Grafana
+  AWS, Prometheus, Grafana
 - **Software and data:** Python, TypeScript, Java, SQL, FastAPI, Next.js, React, PostgreSQL / Supabase, SQLite, Playwright
 
 <sub>AI coding assistants were used in several of these projects under my direction and review; the repositories say where.</sub>
